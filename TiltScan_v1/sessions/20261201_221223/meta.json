@@ -1,0 +1,66 @@
+{
+  "config": {
+    "lidar": {
+      "port": "/dev/ttyUSB0",
+      "baud": 115200,
+      "min_range_m": 0.12,
+      "max_range_m": 8.0,
+      "zero_angle_offset_deg": 0.0,
+      "use_angle_correction": true
+    },
+    "mount": {
+      "tilt_deg": 30.0,
+      "tilt_dir": 1,
+      "plate_centre_mm": [
+        -26.3,
+        28.0,
+        7.7
+      ]
+    },
+    "camera": {
+      "source": "usb",
+      "usb_index": 0,
+      "width": 1280,
+      "height": 720,
+      "fps": 15,
+      "save_every_n": 3
+    },
+    "imu": {
+      "enabled": false,
+      "type": "bno085"
+    },
+    "led": {
+      "gpio": 17
+    },
+    "button": {
+      "gpio": 27
+    },
+    "recording": {
+      "out_dir": "./sessions"
+    }
+  },
+  "R_lidar_to_device": [
+    [
+      0.8660254037844387,
+      0.0,
+      0.49999999999999994
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -0.49999999999999994,
+      0.0,
+      0.8660254037844387
+    ]
+  ],
+  "t_lidar_to_device_m": [
+    0.0202,
+    0.028,
+    0.04795063509461097
+  ],
+  "clock": "time.monotonic() seconds",
+  "wall_start": "2026-12-01T22:12:23.712328"
+}

@@ -1,0 +1,9 @@
+numpy
+pyserial
+pyyaml
+opencv-python-headless
+gpiozero
+lgpio
+plotly
+matplotlib
+# CSI camera: sudo apt install python3-picamera2   (system package, not pip)

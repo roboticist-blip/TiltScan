@@ -1,0 +1,40 @@
+# tiltscan configuration
+lidar:
+  port: /dev/ttyUSB0          # YDLIDAR USB adapter board
+  baud: 115200                # X1/X2 = 115200 (verify against your unit's datasheet)
+  min_range_m: 0.12
+  max_range_m: 8.0
+  zero_angle_offset_deg: 0.0  # lidar 0-degree direction vs. plate Z axis; calibrate once
+  use_angle_correction: true
+
+mount:                        # from rpi5_case.scad, Pi frame (mm)
+  tilt_deg: 30.0              # lidar_tilt
+  tilt_dir: 1                 # same meaning as tilt_dir in the SCAD
+  # plate centre in the Pi frame. Update if you change end_pad/wall/lidar_h.
+  # px = xo - lidar_h = -(end_pad + wall) - lidar_h = -26.3 ; yc = 28 ; zc = (zb+zt)/2 = 7.7
+  plate_centre_mm: [-26.3, 28.0, 7.7]
+
+camera:
+  source: usb                 # usb | csi   <-- switch here when the CSI camera arrives
+  usb_index: 0
+  width: 1280
+  height: 720
+  fps: 15
+  save_every_n: 3             # save 1 of every N frames during recording
+
+imu:
+  enabled: true               # MPU6050 on I2C bus 1, address 0x68 (see tiltscan/imu.py for wiring)
+  type: mpu6050
+  # board axes -> device axes (x forward, y left, z up). Identity = board mounted flat, X forward, Y left, Z up.
+  # Run `python -m tiltscan.imu --check --raw` to see which way gravity points, then edit this.
+  R_imu_to_device: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+  gyro_cal_s: 2.0             # device must be STILL for this long at startup
+
+led:
+  gpio: 17                    # BCM number; LED + 330 ohm resistor to GND
+  
+button:
+  gpio: 27                    # optional start/stop button to GND (internal pull-up); null to disable
+  
+recording:
+  out_dir: ./sessions
